@@ -281,8 +281,8 @@ func TestSquashWithNoSnapshot(t *testing.T) {
 	})
 }
 
-// go:embed leaves out folders that start with a dot or an underscore, so the
-// disk does too: a binary would otherwise run less than the command that was
+// Folders that start with a dot or an underscore are left out, as go:embed
+// leaves them out: a binary would otherwise run less than the command that was
 // tested. The code folder is never read as versions, even inside them.
 func TestFoldersLeftOut(t *testing.T) {
 	each(t, func(t *testing.T, p *project) {

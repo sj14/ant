@@ -157,8 +157,8 @@ func TestVersionedSubfolderErrors(t *testing.T) {
 func TestEmbeddedMigrations(t *testing.T) {
 	each(t, func(t *testing.T, p *project) {
 		files := fstest.MapFS{
-			"versions/sub/0001_one.up.sql": {Data: []byte("CREATE TABLE one (id int);")},
-			"versions/0002_insert.up.sql":  {Data: []byte("INSERT INTO one (id) VALUES (1);")},
+			"versions/0001_sub/0001_one.up.sql": {Data: []byte("CREATE TABLE one (id int);")},
+			"versions/0002_insert.up.sql":       {Data: []byte("INSERT INTO one (id) VALUES (1);")},
 			"code/view.sql": {
 				Data: []byte(p.view("v", "SELECT 1 AS n")),
 			},
